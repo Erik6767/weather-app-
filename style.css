@@ -1,0 +1,371 @@
+:root {
+    --gradient: linear-gradient(90deg, #8ccbd3 0%, #4f56d6 100%);
+    --bg-dark: #373f4e;
+    --card-dark: #222831;
+    --card-secondary: #272e37;
+    --text-muted: #cfd3d8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--bg-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    padding: 60px 20px;
+}
+
+/* ---------- Общий контейнер ---------- */
+.container {
+    display: flex;
+    align-items: stretch;
+    border-radius: 22px;
+    background-color: var(--card-dark);
+    box-shadow: 0 0 70px -10px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Левая карточка с фото ---------- */
+.weather-side {
+    position: relative;
+    flex: 0 0 380px;
+    width: 380px;
+    margin: -26px 0;              /* карточка выше правой панели, как в Figma */
+    border-radius: 22px;
+    background:  url('bg.png') center / cover no-repeat, #6f86c9;
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 56px 28px 60px;
+    overflow: hidden;
+    z-index: 2;
+}
+
+/* голубо-фиолетовый градиент поверх фото */
+.weather-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+        rgba(158, 216, 224, 0.88) 0%,
+        rgba(128, 168, 220, 0.50) 32%,
+        rgba(100, 118, 212, 0.55) 65%,
+        rgba(79, 86, 200, 0.86) 100%);
+    z-index: 1;
+}
+
+.date-container,
+.weather-container {
+    position: relative;
+    z-index: 2;
+}
+
+.date-dayname {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 6px;
+}
+
+.date-day {
+    display: block;
+    font-size: 15px;
+    font-weight: 500;
+    opacity: 0.92;
+}
+
+.location-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.location-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.weather-icon-wrap {
+    margin-bottom: 20px;
+    height: 64px;
+    color: #FFFFFF;
+}
+
+.weather-icon-wrap svg {
+    width: 64px;
+    height: 64px;
+}
+
+.weather-temp {
+    font-weight: 700;
+    font-size: 42px;
+    line-height: 1;
+    margin-bottom: 14px;
+}
+
+.weather-desc {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* ---------- Правая панель ---------- */
+.info-side {
+    flex: 0 0 400px;
+    width: 400px;
+    min-height: 500px;
+    padding: 44px 40px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.today-info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.today-info > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.today-info .title {
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: 0.3px;
+}
+
+.today-info .value {
+    font-size: 19px;
+    font-weight: 500;
+}
+
+/* Подсказка что надеть */
+.tip-box {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--card-secondary);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.tip-icon { font-size: 26px; }
+.tip-text { font-weight: 500; color: var(--text-muted); }
+
+/* Карточки дней недели */
+.week-list {
+    list-style-type: none;
+    display: flex;
+    justify-content: space-between;
+    border-radius: 10px;
+    background-color: var(--card-secondary);
+}
+
+.week-list > li {
+    flex: 1;
+    padding: 18px 6px 16px;
+    cursor: pointer;
+    transition: background 200ms ease, color 200ms ease;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    color: #FFFFFF;
+}
+
+.week-list > li:hover,
+.week-list > li.active {
+    background: #FFFFFF;
+    color: #222831;
+}
+
+.wk-icon svg {
+    width: 32px;
+    height: 32px;
+    display: block;
+}
+
+.day-name {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.day-temp {
+    font-weight: 700;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* ---------- Кнопки и поиск ---------- */
+.btn-row {
+    display: flex;
+    gap: 10px;
+}
+
+.location-button {
+    flex: 1;
+    outline: none;
+    border: none;
+    border-radius: 8px;
+    height: 42px;
+    background-image: var(--gradient);
+    color: #FFFFFF;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 200ms ease, opacity 200ms ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.location-button:hover { opacity: 0.92; transform: translateY(-1px); }
+
+.btn-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.geo-btn {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 8px;
+    background-image: var(--gradient);
+    color: #FFFFFF;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 200ms ease, opacity 200ms ease;
+}
+
+.geo-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+.geo-btn svg { width: 20px; height: 20px; }
+
+.search-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.search-form.hidden { display: none; }
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #394452;
+    outline: none;
+    background: var(--card-secondary);
+    color: #FFFFFF;
+    font-size: 13px;
+}
+
+.search-form input:focus { border-color: #6f78e0; }
+
+.search-form button {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: none;
+    background: #8ccbd3;
+    color: #222831;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.error-msg {
+    font-size: 13px;
+    color: #ff8a8a;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.error-msg.hidden { display: none; }
+
+/* ---------- Избранное ---------- */
+.fav-btn {
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 200ms ease, background 200ms ease;
+}
+
+.fav-btn:hover { transform: scale(1.1); background: rgba(255, 255, 255, 0.4); }
+.fav-btn svg { width: 15px; height: 15px; }
+.fav-btn.active { color: #FFD54A; }
+.fav-btn.active svg { fill: #FFD54A; }
+
+.fav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.fav-list:empty { display: none; }
+
+.fav-chip {
+    padding: 5px 12px;
+    border: 1px solid #394452;
+    border-radius: 8px;
+    background: var(--card-secondary);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 200ms ease, color 200ms ease;
+}
+
+.fav-chip:hover { background: #FFFFFF; color: #222831; }
+
+/* ---------- Мобильная версия ---------- */
+@media (max-width: 860px) {
+    .container {
+        flex-direction: column;
+        width: 100%;
+        max-width: 420px;
+    }
+    .weather-side {
+        flex: none;
+        width: 100%;
+        margin: 0;
+        min-height: 420px;
+    }
+    .info-side {
+        flex: none;
+        width: 100%;
+        min-height: 0;
+        padding: 30px 24px;
+    }
+}

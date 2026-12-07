@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Weather App — Figma Replica</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Левая карточка (100% как в Figma) -->
+        <div class="weather-side">
+            <div class="weather-gradient"></div>
+            <div class="date-container">
+                <h2 class="date-dayname" id="day-name">Friday</h2>
+                <span class="date-day" id="full-date">04 Dec 2026</span>
+                <div class="location-box">
+                    <svg class="location-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span class="location" id="location">Bishkek, KG</span>
+                    <button class="fav-btn" id="fav-btn" type="button" title="Add to favorites" aria-label="Add to favorites">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="weather-container">
+                <div id="main-icon-box" class="weather-icon-wrap"></div>
+                <h1 class="weather-temp" id="temperature">4°C</h1>
+                <h3 class="weather-desc" id="weather-desc">Sunny</h3>
+            </div>
+        </div>
+
+        <!-- Правая информационная панель (100% как в Figma) -->
+        <div class="info-side">
+            <div class="today-info-container">
+                <div class="today-info">
+                    <div class="precipitation">
+                        <span class="title">PRECIPITATION</span>
+                        <span class="value" id="precipitation">—%</span>
+                    </div>
+                    <div class="humidity">
+                        <span class="title">HUMIDITY</span>
+                        <span class="value" id="humidity">48%</span>
+                    </div>
+                    <div class="wind">
+                        <span class="title">WIND</span>
+                        <span class="value" id="wind">11 km/h</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Подсказка: что надеть / брать ли зонт -->
+            <div class="tip-box">
+                <span class="tip-icon" id="tip-icon">🧥</span>
+                <span class="tip-text" id="tip-text">Loading advice...</span>
+            </div>
+
+            <!-- Прогноз на 4 дня -->
+            <div class="week-container">
+                <ul class="week-list" id="week-list"></ul>
+            </div>
+
+            <!-- Кнопка смены города -->
+            <div class="location-container">
+                <div id="fav-list" class="fav-list"></div>
+                <div id="search-form" class="search-form hidden">
+                    <input type="text" id="city-input" placeholder="Enter city (Bishkek, Osh, London)...">
+                    <button id="submit-btn" type="button">OK</button>
+                </div>
+                <p id="error-msg" class="error-msg hidden"></p>
+                <div class="btn-row">
+                <button class="location-button" id="change-loc-btn" type="button">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span>Change location</span>
+                </button>
+                <button class="geo-btn" id="geo-btn" type="button" title="My location" aria-label="Use my location">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><circle cx="12" cy="12" r="8"></circle><line x1="12" y1="1" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="23"></line><line x1="1" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="23" y2="12"></line></svg>
+                </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
